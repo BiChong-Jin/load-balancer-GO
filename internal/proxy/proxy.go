@@ -7,15 +7,15 @@ import (
 )
 
 func NewReverseProxy(target *url.URL) *httputil.ReverseProxy {
-  rp := httputil.NewSingleHostReverseProxy(target)
-  
-  originalDirector := rp.Director
+	rp := httputil.NewSingleHostReverseProxy(target)
 
-  rp.Director = func(r *http.Request) {
-    originalDirector(r)
-    r.Host = target.Host
-  }
+	originalDirector := rp.Director
 
-  return rp
+	rp.Director = func(r *http.Request) {
+		originalDirector(r)
+		r.Host = target.Host
+	}
+
+	return rp
 
 }
