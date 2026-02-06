@@ -45,7 +45,7 @@ func main() {
 	interval := time.Duration(cfg.HealthCheckInterval) * time.Second
 	checker := health.NewChecker(serverPool, interval)
 	checker.Start()
-	fmt.Printf("Health checker started.")
+	fmt.Printf("Health checker started.\n")
 
 	lb := balancer.NewLoadBalancer(serverPool)
 	addr := fmt.Sprintf(":%d", cfg.Port)
